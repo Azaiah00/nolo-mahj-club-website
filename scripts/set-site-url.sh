@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Netlify build step: writes this deploy's real address into the link-preview,
+# Netlify build step. The site address is now written directly into the files
+# (https://the-nolo-mahj-club.netlify.app), so this only acts if __SITE_URL__
+# placeholders are ever reintroduced. Original note: writes the deploy address into the link-preview,
 # canonical, sitemap and robots tags. Production uses $URL (your custom domain
 # once you add one, otherwise the .netlify.app address). Deploy previews and
 # branch deploys use their own address, so their preview cards work too.
