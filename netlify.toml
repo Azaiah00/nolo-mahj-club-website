@@ -1,5 +1,7 @@
 [build]
   publish = "."
+  # Fills in the real site address for link previews (see scripts/set-site-url.sh)
+  command = "bash scripts/set-site-url.sh"
 
 [[headers]]
   for = "/assets/*"
@@ -12,3 +14,13 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
+
+[[redirects]]
+  from = "/_og-card.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/scripts/*"
+  to = "/"
+  status = 301

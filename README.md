@@ -34,10 +34,18 @@ The form is named `booking` and is detected automatically on deploy. After the f
 Netlify > Site > Forms > booking > Form notifications > add Kendria's email (and an SMS/Slack hook if wanted).
 A honeypot field (`company`) blocks basic spam.
 
-## Domain
+## Domain & link previews (automatic)
 
-`thenolomahjclub.com` is assumed in the canonical tag, OG tags, JSON-LD, robots.txt and sitemap.xml.
-If she uses another domain, find-and-replace it in those files.
+The site never hardcodes its address. `index.html`, `sitemap.xml` and `robots.txt` use the placeholder `__SITE_URL__`,
+and the Netlify build step (`scripts/set-site-url.sh`, run from `netlify.toml`) swaps in the real address on every deploy:
+- production: `$URL`, which is the custom domain once one is added, otherwise the `.netlify.app` address
+- deploy previews / branch deploys: their own address
+
+So the link-preview card (`assets/img/og-image.jpg`, 1200x630) always points at the live site. Deploy from GitHub
+(Netlify > Import from Git) so the build step runs. A plain drag-and-drop deploy skips it.
+
+To change the card: edit `_og-card.html`, open it locally, screenshot at 1200x630 and save over `assets/img/og-image.jpg`,
+then bump `?v=2` to `?v=3` in index.html so apps fetch the new image instead of a cached one.
 
 ## Before launch (needs Kendria)
 
