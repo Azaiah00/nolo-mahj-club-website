@@ -51,7 +51,8 @@ html { scrollbar-color: var(--iris) var(--navy-deep); scrollbar-width: auto; }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: hidden; overflow-x: clip; }
+body { overflow-x: hidden; overflow-x: clip; }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
   font-family: var(--f-body); font-size: 17px; line-height: 1.65; font-weight: 450;
@@ -608,4 +609,14 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .ticker-track { animation: none; }
+}
+
+/* tablet + ultra-wide polish */
+@media (max-width: 900px) {
+  .about-wrap { max-width: 440px; width: 100%; margin-inline: auto; }
+}
+@media (min-width: 1800px) {
+  :root { --wrap: 1360px; }
+  body { font-size: 18px; }
+  .hero-stage { max-width: 620px; }
 }
